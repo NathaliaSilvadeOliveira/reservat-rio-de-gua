@@ -1,0 +1,47 @@
+# 1. Importando as ferramentas 
+from colorama import Fore, Style, init
+
+# 2. Inicializando o sistema de cores
+init()
+
+# 3. Criando a lista de mensagens
+mensagens = [
+    "Muito baixo (crítico)", 
+    "Baixo", 
+    "Médio", 
+    "Alto", 
+    "Muito alto (alerta)"
+]
+
+# 4. Criando a função que escolhe a cor e exibe o alerta
+def exibir_alerta(nivel):
+    # Definimos a cor baseada no número do nível
+    if nivel == 1:
+        cor = Fore.RED
+    elif nivel == 2:
+        cor = Fore.YELLOW
+    elif nivel == 3:
+        cor = Fore.GREEN
+    elif nivel == 4:
+        cor = Fore.CYAN
+    elif nivel == 5:
+        cor = Fore.BLUE
+    
+    # Mensagem correta na lista
+    texto_situacao = mensagens[nivel - 1]
+    
+    # Exibição: Cor + Texto + Reset de Cor
+    print("Nível", nivel, ":", cor + texto_situacao + Style.RESET_ALL)
+
+# --- SIMULAÇÃO DO SISTEMA ---
+print("Monitoramento do Reservatório de Água")
+print("-" * 30)
+
+# Teste de cada nível de 1 a 5
+exibir_alerta(1)
+exibir_alerta(2)
+exibir_alerta(3)
+exibir_alerta(4)
+exibir_alerta(5)
+
+print("-" * 30)
